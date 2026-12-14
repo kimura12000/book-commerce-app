@@ -14,6 +14,11 @@ type BookProps = {
     user: User;
 }
 
+const bookContainerSize = {
+  width: 321,
+  height: 250,
+}
+
 // eslint-disable-next-line react/display-name
 const Book = ({ book, isPurchased, user }: BookProps) => {
     const [showModal, setShowModal] = useState(false);
@@ -92,8 +97,8 @@ const Book = ({ book, isPurchased, user }: BookProps) => {
             priority
             src={book.thumbnail?.url}
             alt={book.title}
-            width={450}
-            height={350}
+            width={bookContainerSize.width}
+            height={bookContainerSize.height}
             className="rounded-t-md"
           />
           <div className="px-4 py-4 bg-slate-100 rounded-b-md">

@@ -1,8 +1,19 @@
 import { BookType } from '@/app/types/types';
 import { createClient } from 'microcms-js-sdk';
 
+const serviceDomain = process.env.NEXT_PUBLIC_SERVICE_DOMAIN
+  ?.trim()
+  .replace(/^https?:\/\//i, '')
+  .replace(/\.microcms\.io\/?$/i, '');
+
+if (!serviceDomain || !/^[a-z0-9-]+$/i.test(serviceDomain)) {
+  throw new Error(
+    'NEXT_PUBLIC_SERVICE_DOMAIN must be a microCMS service domain or subdomain.',
+  );
+}
+
 export const client = createClient({
-  serviceDomain: process.env.NEXT_PUBLIC_SERVICE_DOMAIN!,  // service-domain は https://XXXX.microcms.io の XXXX 部分
+  serviceDomain,
   apiKey: process.env.NEXT_PUBLIC_API_KEY!,
 });
 
